@@ -1,0 +1,4 @@
+# No external dependencies — Python 3 standard library only.
+# Optional: set LLM_API_KEY in your environment for API mode.
+
+

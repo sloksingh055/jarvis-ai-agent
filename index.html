@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jarvis AI Agent — Slok Singh</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header>
+<div class="orb" id="orb"></div>
+<div>
+<h1>Jarvis <span>AI Agent</span></h1>
+<p id="status">● Demo mode — smart replies, no API key needed</p>
+</div>
+<button id="clear" title="Clear chat">🗑️ Clear</button>
+</header>
+<main id="chat" class="chat"></main>
+<div class="chips">
+<button class="chip">What can you do?</button>
+<button class="chip">Tell me a joke</button>
+<button class="chip">Give me a study tip</button>
+<button class="chip">What is machine learning?</button>
+<button class="chip">Motivate me</button>
+</div>
+<form id="composer">
+<textarea id="input" rows="1" placeholder="Message Jarvis… (Enter to send)"></textarea>
+<button id="send" type="submit">Send ➤</button>
+</form>
+<footer>Built by Slok Singh · Team Gladiatior ⚔️ · Demo replies are rule-based; connect an LLM API via app.py for full intelligence.</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -5,8 +5,8 @@ const API_ENDPOINT = "/api/chat"; // served by app.py when running the backend
 const chatEl = document.getElementById("chat");
 const inputEl = document.getElementById("input");
 const orbEl = document.getElementById("orb");
-let memory = JSON.parse(localStorage.getItem("jarvisMemory") || "[]");
-function saveMemory() { localStorage.setItem("jarvisMemory", JSON.stringify(memory.slice(-40))); }
+let memory=[]; try{memory=JSON.parse(localStorage.getItem("jarvisMemory")||"[]"); if(!Array.isArray(memory)) memory=[];}catch(e){memory=[];}
+function saveMemory(){try{localStorage.setItem("jarvisMemory",JSON.stringify(memory.slice(-40)));}catch(e){}}
 function addMessage(role, text) {
   const div = document.createElement("div");
   div.className = "msg " + (role === "user" ? "user" : "jarvis");
@@ -53,7 +53,7 @@ async function getReply(userText) {
   // Try the Python backend first (API mode); fall back to demo replies.
   if (location.protocol.startsWith("http")) {
     try {
-      const res = await fetch(API_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ system: PERSONALITY, messages: memory }) });
+      const ctrl=new AbortController(); const timer=setTimeout(()=>ctrl.abort(),3000); const res=await fetch(API_ENDPOINT,{method:"POST",signal:ctrl.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({system:PERSONALITY,messages:memory})}); clearTimeout(timer);
       if (res.ok) { const data = await res.json(); if (data.reply) return data.reply; }
     } catch (e) { /* backend not running — demo mode */ }
   }
@@ -66,8 +66,10 @@ async function send(text) {
   memory.push({ role: "user", content: clean });
   saveMemory();
   const typing = showTyping();
-  const reply = await getReply(clean);
-  await new Promise((r) => setTimeout(r, 500 + Math.random() * 600));
+  let reply;
+  try { reply = await getReply(clean); } catch(e) { reply = demoReply(clean); }
+  if (!reply) reply = demoReply(clean);
+  await new Promise((r) => setTimeout(r, 300));
   typing.remove();
   orbEl.classList.remove("thinking");
   addMessage("assistant", reply);
